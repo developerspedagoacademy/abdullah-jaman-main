@@ -1,0 +1,49 @@
+{
+  "intro": {
+    "eyebrow": "Leadership",
+    "headline": "Leadership & educational *journey*.",
+    "lede": "The institutions he leads, how they are run, and the thinking underneath - academic standards, teacher development, and the place of faith and character in a modern school."
+  },
+  "philosophy": {
+    "eyebrow": "Approach",
+    "headline": "What a school is actually *for*.",
+    "body": [
+      "Running a school is mostly unglamorous: curriculum sequencing, how teachers are trained, whether assessment measures understanding or recall, what happens in the corridor between lessons. None of it photographs well, and all of it decides what a child gets.",
+      "The through-line is integration rather than balance - academic standards and Islamic values taught as one education rather than two timetables sharing a building, with technology used where it earns its place and left alone where it does not."
+    ]
+  },
+  "roles": [
+    {
+      "slug": "wheaton-international-school",
+      "organization": "Wheaton International School",
+      "title": "Principal & Managing Director",
+      "location": "Dhaka, Bangladesh",
+      "href": "https://wheaton.edu.bd",
+      "current": true
+    },
+    {
+      "slug": "guidance-international-school",
+      "organization": "Guidance International School",
+      "title": "Managing Director",
+      "location": "Dhaka, Bangladesh",
+      "href": "https://guidance.edu.bd/",
+      "current": true
+    }
+  ],
+  "initiatives": [],
+  "sections": {
+    "roles": {
+      "marker": "Roles",
+      "heading": "Current *roles*.",
+      "intro": "Positions held now."
+    },
+    "initiatives": {
+      "marker": "Initiatives",
+      "heading": "Programmes and projects."
+    }
+  },
+  "seo": {
+    "title": "Leadership at Wheaton & Guidance International School",
+    "description": "How Abdullah Jaman leads Wheaton International School and Guidance International School in Dhaka: academic standards, teacher development, faith and character."
+  }
+}

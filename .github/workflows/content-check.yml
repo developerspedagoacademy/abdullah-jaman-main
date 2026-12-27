@@ -1,0 +1,31 @@
+# Checks everything the CMS saves (scripts/check-content.mjs) after every push
+# to main. Each CMS save is a push, so a save with a mistake in it ends in a
+# failed run that lists what to fix, and GitHub notifies the person whose save
+# started the run (see docs/cms.md, "When a save has a mistake").
+#
+# It never blocks a deploy: Vercel builds every push on its own. Run it by hand
+# from the Actions tab ("Run workflow"), or locally with `npm run check:content`.
+name: Content check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the content
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:content
