@@ -1,0 +1,42 @@
+{
+  "portrait": {
+    "src": "/images/speaking-mic.webp",
+    "alt": "Abdullah Jaman",
+    "position": "50% 22%"
+  },
+  "heroPhoto": {
+    "src": "/images/speaking-mic.webp",
+    "alt": "Abdullah Jaman speaking into a microphone."
+  },
+  "aboutFeature": {
+    "src": "/images/feature-reception.webp",
+    "alt": "Abdullah Jaman seated in conversation with two guests at a reception.",
+    "position": "50% 74%",
+    "caption": "With guests at a reception."
+  },
+  "booksFeature": {
+    "src": "/images/gallery-office.webp",
+    "alt": "Abdullah Jaman seated at a desk in front of shelves of school books."
+  },
+  "leadershipFeature": {
+    "src": "/images/feature-sports-day.webp",
+    "alt": "Abdullah Jaman placing a medal around a student's neck at a school annual sports day, with staff and other students alongside.",
+    "position": "62% 10%"
+  },
+  "leadershipSecondary": {
+    "src": "/images/speaking-mic.webp",
+    "alt": "Abdullah Jaman speaking into a microphone.",
+    "position": "50% 16%",
+    "caption": "Addressing a room."
+  },
+  "leadershipTeaser": {
+    "src": "/images/gallery-teaching.webp",
+    "alt": "Abdullah Jaman writing on an interactive whiteboard during a teacher training session, beside a diagram of Bloom's taxonomy and the stages of a lesson plan.",
+    "position": "62% 50%"
+  },
+  "mediaFeature": {
+    "src": "/images/gallery-teaching.webp",
+    "alt": "Abdullah Jaman writing on an interactive whiteboard during a teacher training session, beside a diagram of Bloom's taxonomy and the stages of a lesson plan.",
+    "position": "5% 40%"
+  }
+}

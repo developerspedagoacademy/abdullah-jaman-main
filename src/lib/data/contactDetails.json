@@ -1,0 +1,29 @@
+{
+  "email": "",
+  "socialLinks": [
+    {
+      "label": "Facebook",
+      "network": "facebook",
+      "handle": "abdullah.jaman.16",
+      "href": "https://www.facebook.com/abdullah.jaman.16"
+    },
+    {
+      "label": "LinkedIn",
+      "network": "linkedin",
+      "handle": "in/abdullah-jaman",
+      "href": "https://www.linkedin.com/in/abdullah-jaman-b973a8210/"
+    },
+    {
+      "label": "X",
+      "network": "x",
+      "handle": "@abdullahjaman85",
+      "href": "https://x.com/abdullahjaman85"
+    },
+    {
+      "label": "YouTube",
+      "network": "youtube",
+      "handle": "@abdullahjaman-l8i",
+      "href": "https://www.youtube.com/@abdullahjaman-l8i"
+    }
+  ]
+}

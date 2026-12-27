@@ -1,0 +1,60 @@
+{
+  "sections": [
+    {
+      "key": "schools",
+      "show": true
+    },
+    {
+      "key": "message",
+      "show": true
+    },
+    {
+      "key": "media",
+      "show": true
+    },
+    {
+      "key": "review",
+      "show": true
+    },
+    {
+      "key": "leadership",
+      "show": false
+    },
+    {
+      "key": "awards",
+      "show": true
+    },
+    {
+      "key": "philosophy",
+      "show": true
+    },
+    {
+      "key": "books",
+      "show": true
+    },
+    {
+      "key": "past-events",
+      "show": true
+    },
+    {
+      "key": "videos-promo",
+      "show": true
+    },
+    {
+      "key": "videos-press",
+      "show": true
+    },
+    {
+      "key": "videos-talkshow",
+      "show": true
+    },
+    {
+      "key": "closing",
+      "show": true
+    },
+    {
+      "key": "contact",
+      "show": true
+    }
+  ]
+}

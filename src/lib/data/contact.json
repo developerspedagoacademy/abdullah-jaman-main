@@ -1,0 +1,39 @@
+{
+  "intro": {
+    "eyebrow": "Contact",
+    "headline": "Get in *touch*.",
+    "lede": "For speaking invitations, academic partnerships, media requests and institutional enquiries."
+  },
+  "cta": {
+    "headline": "Enquiries and invitations are *welcome*.",
+    "lede": "For speaking, partnerships, media and institutional enquiries.",
+    "buttonLabel": "Contact Abdullah"
+  },
+  "channels": [
+    {
+      "label": "Institutional enquiries",
+      "description": "Enquiries relating to Wheaton International School or Guidance International School."
+    },
+    {
+      "label": "Media & press",
+      "description": "Interview requests and press enquiries."
+    },
+    {
+      "label": "Speaking & events",
+      "description": "Invitations to speak, take part in panels, or contribute to education events."
+    }
+  ],
+  "sections": {
+    "marker": "Enquiries",
+    "form": {
+      "heading": "Send a *message*.",
+      "intro": "Choose what it is about and add a few details."
+    },
+    "channelsHeading": "What to write *about*.",
+    "elsewhereHeading": "Elsewhere"
+  },
+  "seo": {
+    "title": "Contact - Speaking & Institutional Enquiries",
+    "description": "Get in touch with Abdullah Jaman in Dhaka about speaking invitations, institutional enquiries, academic partnerships and media requests."
+  }
+}
