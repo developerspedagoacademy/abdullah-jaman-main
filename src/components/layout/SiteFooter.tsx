@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "./Container";
+import { CurrentYear } from "./CurrentYear";
 import { GeometricPattern } from "@/components/ui/GeometricPattern";
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
 import { SocialIcons } from "@/components/ui/SocialIcons";
@@ -8,7 +9,6 @@ import { contactEmail } from "@/content/contactDetails";
 import { footerNav, institutionLinks, site } from "@/content/site";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
   // His own profiles are the icon row under his name; this column keeps the
   // schools.
   const elsewhere = institutionLinks;
@@ -103,7 +103,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-line-inverse pt-8 text-xs text-on-inverse-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {year} {site.name}. All rights reserved.
+            &copy; <CurrentYear buildYear={new Date().getFullYear()} /> {site.name}. All rights reserved.
           </p>
           <p>{site.location}</p>
         </div>
