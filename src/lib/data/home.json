@@ -1,0 +1,111 @@
+{
+  "hero": {
+    "headline": "Principal, Managing Director & Education Leader",
+    "lede": "An educationist in Dhaka, Bangladesh. He leads Wheaton International School and Guidance International School, and writes Islamic Studies and Arabic learning materials for the classrooms he helps run.",
+    "primaryCta": {
+      "label": "Explore his work",
+      "href": "/leadership"
+    },
+    "secondaryCta": {
+      "label": "Books",
+      "href": "/books"
+    },
+    "credentials": [
+      "Wheaton International School",
+      "Guidance International School",
+      "University of Cambridge"
+    ],
+    "chips": {
+      "experience": "in Education",
+      "scholar": {
+        "title": "Al Madinah University",
+        "subtitle": "Int’l Scholar"
+      },
+      "university": {
+        "title": "Dhaka University",
+        "subtitle": "BSS · M.Ed."
+      },
+      "cambridge": {
+        "title": "Cambridge Scholar",
+        "subtitle": "Cambridge, UK"
+      }
+    }
+  },
+  "founderMessage": {
+    "eyebrow": "Message",
+    "heading": "A message from Abdullah *Jaman*.",
+    "basmalah": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+    "basmalahTranslation": "In the Name of Allah, the Most Merciful",
+    "lead": "Education, in its truest form, is an act of ibādah - a sacred trust entrusted to humanity by Allah ﷻ. It is not merely the transfer of information, but the cultivation of hearts, minds, and character in a way that leads a learner closer to truth, responsibility, and purpose.",
+    "body": [
+      "Over the past two decades, I have witnessed the beauty of learning - and also its painful distortions. I have seen education reduced to grades without wisdom, speed without depth, and success without values. I have seen children burdened with pressure, yet deprived of meaning; fluent in answers, yet unsure of purpose.",
+      "This reality compelled me to pause, reflect, and ask a fundamental question: What kind of education do our children truly deserve?",
+      "We believe that knowledge must walk hand in hand with faith, and excellence must be grounded in ethics. We believe that learning should awaken curiosity, discipline the intellect, soften the heart, and strengthen one’s relationship with Allah ﷻ."
+    ],
+    "refrain": [
+      "We do not rush learning. We honour its natural pace.",
+      "We do not fragment knowledge. We connect it with meaning.",
+      "We do not teach for examinations alone. We teach for life."
+    ],
+    "signoff": "With faith, hope, and responsibility",
+    "cta": {
+      "label": "Read the full message",
+      "href": "/about#message"
+    }
+  },
+  "verse": {
+    "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+    "translation": "Read in the name of your Lord who created.",
+    "reference": "Surah Al-‘Alaq, 96:1",
+    "note": "The First Revelation - A Command to Seek Knowledge"
+  },
+  "aboutTeaser": {
+    "eyebrow": "Philosophy",
+    "headline": "Academic rigour and character are not *separate* subjects.",
+    "body": [
+      "A school can teach a child to pass an examination without teaching them who to be. The two are not in tension, and treating them as separate timetables is how they come apart.",
+      "His work holds them together - an academic standard that would stand anywhere, taught inside a framework of Islamic values, with the development of the whole child treated as the actual objective rather than a line in a prospectus."
+    ],
+    "cta": {
+      "label": "Read more about Abdullah",
+      "href": "/about"
+    }
+  },
+  "leadershipTeaser": {
+    "eyebrow": "Leadership",
+    "headline": "Running schools, not just *leading* them.",
+    "body": "The institutions he leads in Dhaka, and the ordinary work of keeping them good - curriculum, teachers, assessment, the culture a child actually experiences between the timetable and the gate.",
+    "cta": {
+      "label": "Leadership & experience",
+      "href": "/leadership"
+    },
+    "achievementsLinkLabel": "Achievements"
+  },
+  "closingStatement": {
+    "marker": "Closing",
+    "eyebrow": "In closing",
+    "text": "Education is not only what a child knows by the end of it. It is who they have become, and what they do with what they know."
+  },
+  "sections": {
+    "institutions": {
+      "marker": "Institutions",
+      "heading": "Where he *leads*.",
+      "intro": "The institutions he leads, in Dhaka, Bangladesh."
+    },
+    "awards": {
+      "marker": "Recognition",
+      "heading": "Awards and honours.",
+      "linkLabel": "All achievements"
+    },
+    "books": {
+      "marker": "Books",
+      "linkLabel": "All books"
+    },
+    "media": {
+      "marker": "Articles",
+      "heading": "Articles & *thought* leadership.",
+      "linkLabel": "All articles"
+    },
+    "viewAllLabel": "View all"
+  }
+}

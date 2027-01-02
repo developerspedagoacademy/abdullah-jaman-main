@@ -1,0 +1,48 @@
+{
+  "intro": {
+    "eyebrow": "Achievements",
+    "headline": "The record so *far*.",
+    "lede": "Abdullah Jaman is Principal & Managing Director of Wheaton International School and Managing Director of Guidance International School in Dhaka, Bangladesh."
+  },
+  "statistics": [
+    {
+      "value": "20+",
+      "label": "Years experience",
+      "detail": "In education",
+      "yearsBadge": true
+    },
+    {
+      "value": "8",
+      "label": "Degrees & certificates"
+    },
+    {
+      "value": "5+",
+      "label": "Institutions founded"
+    },
+    {
+      "value": "20+",
+      "label": "Media appearances"
+    }
+  ],
+  "awards": [],
+  "milestones": [],
+  "sections": {
+    "institutions": {
+      "marker": "Institutions",
+      "heading": "Institutions under his *leadership*.",
+      "intro": "The institutions he currently leads, in Dhaka, Bangladesh."
+    },
+    "awards": {
+      "marker": "Recognition",
+      "heading": "Awards and honours."
+    },
+    "milestones": {
+      "marker": "Timeline",
+      "heading": "Institutional milestones."
+    }
+  },
+  "seo": {
+    "title": "Achievements & Institutions",
+    "description": "The record so far: 20+ years in education and 5+ institutions founded. Principal & Managing Director of Wheaton International School, Managing Director of Guidance International School."
+  }
+}

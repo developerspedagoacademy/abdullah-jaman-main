@@ -1,0 +1,142 @@
+{
+  "intro": {
+    "eyebrow": "Media",
+    "headline": "Media & *thought* leadership.",
+    "lede": "Interviews, features and talks - where his thinking on education, assessment and Islamic learning materials has been set out in public rather than in a prospectus."
+  },
+  "pastEvents": {
+    "marker": "Past Events",
+    "heading": "Past *Events*",
+    "events": [
+      {
+        "title": "The Art & Science of Principalship",
+        "date": "3 December 2026",
+        "venue": "Wheaton International School, Dhanmondi, Dhaka",
+        "image": {
+          "src": "/images/banners/principalship-cambridge-session.webp",
+          "alt": "Cambridge International Education learning session: The Art & Science of Principalship - Leading Cambridge Schools with Islamic Values. For school leaders and academic heads of Cambridge schools. Thursday, 3 December 2026, 2:45 pm to 4:45 pm, Wheaton International School, Dhanmondi, Dhaka. Registration deadline 30 November. Facilitator: Mr. Abdullah Jaman, Principal & Managing Director, Wheaton International School."
+        }
+      },
+      {
+        "title": "Raising Children in the Light of Quran & Sunnah",
+        "date": "7 November 2026",
+        "venue": "WIS Auditorium, Wheaton International School",
+        "image": {
+          "src": "/images/banners/quran-sunnah-parenting.webp",
+          "alt": "Raising Children in the Light of Quran & Sunnah, with Abdullah Jaman. 7 November 2026, 9:30 AM to 12:30 PM, WIS Auditorium. Wheaton International School."
+        }
+      }
+    ]
+  },
+  "promo": {
+    "marker": "Promo Videos",
+    "heading": "Promo *Videos*",
+    "layout": "grid",
+    "videos": [
+      {
+        "title": "The Art & Science of Principalship",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/6MPCgUCBN1I"
+      },
+      {
+        "title": "A personal message from Abdullah Jaman",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/blaOWF3bmNo"
+      },
+      {
+        "title": "Education & Islamic Values",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/lvYgrihZ4CM"
+      },
+      {
+        "title": "Curriculum & Learning Design",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/4Piv1ux8yNc"
+      }
+    ]
+  },
+  "press": {
+    "marker": "Press and Media",
+    "heading": "Press and *Media*",
+    "layout": "grid",
+    "videos": [
+      {
+        "title": "৩০টির বেশি প্রতিষ্ঠানের প্রধানদের নিয়ে ক্যামব্রিজের বিশেষ কর্মশালা",
+        "outlet": "Rtv News",
+        "href": "https://www.youtube.com/watch?v=aR1yQeB-akc",
+        "lang": "bn"
+      },
+      {
+        "title": "স্কুল শিক্ষার মানোন্নয়নে অধ্যক্ষদের নিয়ে ক্যামব্রিজের কর্মশালা",
+        "outlet": "Channel 24",
+        "href": "https://www.youtube.com/watch?v=p1KeS1JTJ9Q",
+        "lang": "bn"
+      },
+      {
+        "title": "শিক্ষার মানোন্নয়ন ও দক্ষ নেতৃত্ব গড়ে তুলতে রাজধানীতে কর্মশালা অনুষ্ঠিত",
+        "outlet": "Rtv",
+        "href": "https://www.youtube.com/watch?v=2XRBkP2rDh8",
+        "lang": "bn"
+      }
+    ]
+  },
+  "talkshow": {
+    "marker": "Talkshow",
+    "heading": "*Talkshow*",
+    "layout": "grid",
+    "videos": [
+      {
+        "title": "Education & Islamic Values",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/lvYgrihZ4CM"
+      },
+      {
+        "title": "Curriculum & Learning Design",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/4Piv1ux8yNc"
+      },
+      {
+        "title": "Values-Based School Talk",
+        "outlet": "YouTube",
+        "href": "https://youtu.be/TUvtAHvva7c"
+      }
+    ]
+  },
+  "review": {
+    "marker": "Review",
+    "heading": "Participants *Reflections*",
+    "videos": [
+      {
+        "title": "Participants Reflections 001",
+        "outlet": "YouTube",
+        "href": "https://www.youtube.com/watch?v=ap2S03GUZQU"
+      },
+      {
+        "href": "https://www.youtube.com/watch?v=1e4GlQi3f24",
+        "outlet": "YouTube",
+        "title": "Participants Reflections 002"
+      },
+      {
+        "href": "https://www.youtube.com/watch?v=a458sew1YWg",
+        "outlet": "YouTube",
+        "title": "মাওলানা মাসুম বিল্লাহ সমন্বয়কারী আরবি ও আল কুরআন, হুইটন ইন্টারন্যাশনাল স্কুল"
+      },
+      {
+        "title": " A good leader should be an effective communicator . Abdul Wares , Coordinator , Senior Section ,WIS",
+        "outlet": "YouTube",
+        "href": "https://www.youtube.com/watch?v=NFNfD_JNEZI"
+      }
+    ]
+  },
+  "publications": [],
+  "sections": {
+    "publications": {
+      "marker": "Publications",
+      "heading": "Published writing."
+    }
+  },
+  "seo": {
+    "title": "Media, Interviews & Press",
+    "description": "Press coverage and interviews featuring Abdullah Jaman, Principal & Managing Director of Wheaton International School and Managing Director of Guidance International School."
+  }
+}

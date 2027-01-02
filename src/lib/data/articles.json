@@ -1,0 +1,50 @@
+{
+  "intro": {
+    "eyebrow": "Articles",
+    "headline": "Articles & *features*.",
+    "lede": "Interviews, features and commentary from the press on Abdullah Jaman's work in education, listed here as they are published."
+  },
+  "items": [
+    {
+      "title": "In conversation with Abdullah Jaman, Founder and Principal of WIS and GIS",
+      "outlet": "The Daily Star",
+      "type": "Interview",
+      "href": "https://www.thedailystar.net/campus/news/conversation-abdullah-jaman-founder-and-principal-wis-and-gis-4075876"
+    },
+    {
+      "title": "Education Feature",
+      "outlet": "Daily Amar Desh",
+      "type": "Feature",
+      "href": "https://www.dailyamardesh.com/education/amdaoo5mt9ms"
+    },
+    {
+      "title": "Education Insight",
+      "outlet": "Prothom Alo",
+      "type": "Feature",
+      "href": "https://www.prothomalo.com/education/i28zqo6rub"
+    },
+    {
+      "title": "Campus Education Feature",
+      "outlet": "Prothom Alo - Campus",
+      "type": "Feature",
+      "href": "https://www.prothomalo.com/education/campus/lrl6dob7ha"
+    },
+    {
+      "title": "Higher Education Commentary",
+      "outlet": "Prothom Alo - Higher Ed",
+      "type": "Opinion",
+      "href": "https://www.prothomalo.com/education/higher-education/4xcuxq4jt3"
+    }
+  ],
+  "comingSoon": {
+    "badge": "Coming soon",
+    "heading": "Nothing published *yet*.",
+    "message": "The first articles are being prepared. In the meantime, his books are available now.",
+    "booksButton": "Browse the books",
+    "contactButton": "Get in touch"
+  },
+  "seo": {
+    "title": "Articles and Press Features",
+    "description": "Interviews, features and commentary from The Daily Star, Prothom Alo and Daily Amar Desh on Abdullah Jaman's work in education."
+  }
+}

@@ -1,0 +1,881 @@
+# Decap CMS. Edits are saved as commits to the GitHub repository below, and the
+# site redeploys from them. See docs/cms.md for the one-time setup.
+#
+# Written for people who do not code: every screen is named for the page it
+# changes, every field says what it does, and links are checked as they are typed.
+#
+# YAML note: `&name` marks a set of fields the first time it is used and `*name`
+# repeats it, so a repeated shape (a button, an intro) is defined once.
+
+backend:
+  name: github
+  # The repository the live site is deployed from. Change this one line if it moves.
+  repo: developerspedagoacademy/abdullah_jaman_frontend
+  branch: main
+  # The login goes through this site's own routes: src/app/api/decap/.
+  base_url: https://abdullahjaman.com
+  auth_endpoint: api/decap/auth
+
+# Only takes effect on localhost, where it skips the GitHub login so the editor
+# can be tried against the files on disk. Run `npx decap-server` beside `next dev`.
+local_backend: true
+
+site_url: https://abdullahjaman.com
+display_url: https://abdullahjaman.com
+locale: en
+
+# The site has no live preview; hiding the empty pane gives the form the room.
+editor:
+  preview: false
+
+# Pictures live with the site's other pictures, so every photo already on the
+# site can be picked again from the library, and new uploads sit beside them.
+media_folder: public/images
+public_folder: /images
+
+collections:
+  # ---------------------------------------------------------------- Homepage
+  - name: homepage
+    label: Homepage
+    label_singular: Homepage screen
+    description: "Everything on the front page. Changes appear on the live site a minute or two after you press Publish."
+    files:
+      - name: sections
+        label: "Order of the sections"
+        file: src/lib/data/homeSections.json
+        preview_path: "/"
+        format: json
+        description: "The order of the sections down the front page, and which are shown."
+        fields:
+          - label: "Sections, top to bottom"
+            name: sections
+            widget: sectionorder
+            hint: "Use the arrows to move a section up or down. Press Shown to hide it (press Hidden to bring it back). A section with nothing to show stays hidden whatever its switch says."
+
+      - name: home_text
+        label: "Words on the homepage"
+        file: src/lib/data/home.json
+        preview_path: "/"
+        format: json
+        description: "The headings and paragraphs of the front page. A word between *asterisks* is stressed (italic, and red in a page title), e.g. Get in *touch*."
+        fields:
+          - label: "Top of the page"
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Headline, name: headline, widget: string, pattern: &notBlank ['\S', "Write something here. Spaces alone don't count"], hint: "His titles, shown large at the top." }
+              - { label: Introduction, name: lede, widget: text, pattern: *notBlank }
+              - label: "First button"
+                name: primaryCta
+                widget: object
+                fields: &link
+                  - { label: "Button text", name: label, widget: string, pattern: *notBlank }
+                  - { label: "Where it goes", name: href, widget: string, pattern: ["^(/(?!/)|https?://[^\\s/]+\\.[^\\s/]+)", "Start with / for a page on this site (like /books) or https:// for another website"], hint: "A page on this site, like /books, or a full web address." }
+              - label: "Second button"
+                name: secondaryCta
+                widget: object
+                fields: *link
+              - label: "Line under the buttons"
+                name: credentials
+                widget: list
+                label_singular: "name"
+                hint: "Short names shown as one line, e.g. the two schools and the university."
+                field: { label: Name, name: name, widget: string, pattern: *notBlank }
+              - label: "Small cards around his photo"
+                name: chips
+                widget: object
+                collapsed: true
+                hint: "The four little cards floating around his photo. Their colours and places are fixed. If there is no Years figure in the Achievements page's Key figures, the first card is hidden."
+                fields:
+                  - { label: "First card: line under the years figure", name: experience, widget: string, pattern: *notBlank, hint: "The card shows the number of years from Key figures (e.g. 20+ Years), then this line." }
+                  - label: "Second card"
+                    name: scholar
+                    widget: object
+                    fields: &chip
+                      - { label: "Top line", name: title, widget: string, pattern: *notBlank }
+                      - { label: "Bottom line", name: subtitle, widget: string, pattern: *notBlank }
+                  - { label: "Third card", name: university, widget: object, fields: *chip }
+                  - { label: "Fourth card", name: cambridge, widget: object, fields: *chip }
+          - label: "His message"
+            name: founderMessage
+            widget: object
+            collapsed: true
+            fields:
+              - &markerEyebrow { label: "Section marker (small label by the section number)", name: eyebrow, widget: string, pattern: *notBlank, hint: "The small label printed next to a section's number, like “03 - Books”. This is not the “Small label” above a page's title." }
+              - { label: Heading, name: heading, widget: string, pattern: *notBlank }
+              - { label: "Prayer line (Arabic)", name: basmalah, widget: string, pattern: *notBlank }
+              - { label: "Prayer line (English)", name: basmalahTranslation, widget: string, pattern: *notBlank }
+              - { label: "Opening paragraph", name: lead, widget: text, pattern: *notBlank }
+              - label: Paragraphs
+                name: body
+                widget: list
+                label_singular: "paragraph"
+                field: { label: Paragraph, name: paragraph, widget: text, pattern: *notBlank }
+              - label: "Three-line refrain"
+                name: refrain
+                widget: list
+                label_singular: "line"
+                field: { label: Line, name: line, widget: string, pattern: *notBlank }
+              - { label: "Sign-off", name: signoff, widget: string, pattern: *notBlank }
+              - label: "Link button"
+                name: cta
+                widget: object
+                fields: *link
+          - label: "Quranic verse"
+            name: verse
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Arabic", name: arabic, widget: string, pattern: *notBlank }
+              - { label: "English", name: translation, widget: string, pattern: *notBlank }
+              - { label: "Where it is from", name: reference, widget: string, pattern: *notBlank }
+              - { label: "Note", name: note, widget: string, pattern: *notBlank }
+          - label: "Philosophy section"
+            name: aboutTeaser
+            widget: object
+            collapsed: true
+            fields:
+              - *markerEyebrow
+              - { label: Heading, name: headline, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - label: Paragraphs
+                name: body
+                widget: list
+                label_singular: "paragraph"
+                field: { label: Paragraph, name: paragraph, widget: text, pattern: *notBlank }
+              - label: "Link button"
+                name: cta
+                widget: object
+                fields: *link
+          - label: "Leadership section"
+            name: leadershipTeaser
+            widget: object
+            collapsed: true
+            hint: "Whether this section shows on the homepage is set under Homepage → Order of the sections (use its Shown / Hidden button)."
+            fields:
+              - *markerEyebrow
+              - { label: Heading, name: headline, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - { label: Paragraph, name: body, widget: text, pattern: *notBlank }
+              - label: "Link button"
+                name: cta
+                widget: object
+                fields: *link
+              - { label: "Second link text (goes to the Achievements page)", name: achievementsLinkLabel, widget: string, pattern: *notBlank }
+          - label: "Closing statement"
+            name: closingStatement
+            widget: object
+            collapsed: true
+            fields:
+              - &markerField { label: "Section marker (small label by the section number)", name: marker, widget: string, pattern: *notBlank, hint: "The small label printed next to a section's number, like “03 - Books”. If it only repeats the heading (Past Events above Past Events), the site leaves it out. This is not the “Small label” above a page's title." }
+              - { label: "Hidden heading", name: eyebrow, widget: string, pattern: *notBlank, hint: "Not shown on the page. Screen readers read it as this section's heading." }
+              - { label: Statement, name: text, widget: text, pattern: *notBlank }
+          - label: "Labels of the other homepage sections"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The small label, heading and link texts of the schools, awards, books and media sections. Their main content is edited on other screens."
+            fields:
+              - label: "Schools section"
+                name: institutions
+                widget: object
+                fields: &sectionFields
+                  - *markerField
+                  - &headingField { label: Heading, name: heading, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+                  - &introLineField { label: "Line under the heading", name: intro, widget: text, required: false }
+              - label: "Awards section"
+                name: awards
+                widget: object
+                fields:
+                  - *markerField
+                  - *headingField
+                  - { label: "Link text", name: linkLabel, widget: string, pattern: *notBlank, hint: "The link below the section. It goes to the Achievements page." }
+              - label: "Books section"
+                name: books
+                widget: object
+                fields:
+                  - *markerField
+                  - { label: "Link text", name: linkLabel, widget: string, pattern: *notBlank, hint: "The link below the section. It goes to the Books page." }
+              - label: "Articles section"
+                name: media
+                widget: object
+                hint: "The slider of newspaper and magazine items. They are edited on the Articles page."
+                fields:
+                  - *markerField
+                  - *headingField
+                  - { label: "Link text", name: linkLabel, widget: string, pattern: *notBlank, hint: "The link below the section. It goes to the Articles page." }
+              - { label: "Text of the “View all” buttons", name: viewAllLabel, widget: string, pattern: *notBlank, hint: "The button under Past events and under each video section. It opens that group on the Media page." }
+
+      - name: banners
+        label: "Banners at the top"
+        file: src/lib/data/banners.json
+        preview_path: "/"
+        format: json
+        description: "The wide banners that slide across the very top. Use banners that already have their words in the picture, about 2.7 times wider than tall. When an event is over, move its banner to Past events (Pages → Media)."
+        fields:
+          - label: Banners
+            name: banners
+            widget: list
+            label_singular: "banner"
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: Picture, name: src, widget: image, pattern: &pictureFile ['\.(jpe?g|png|webp|avif|gif|JPE?G|PNG|WEBP|AVIF|GIF)$', "Use a JPG, PNG or WebP picture. Other kinds of file, such as SVG, can't be shown on the site"], choose_url: false, hint: "Upload a JPG, PNG or WebP file." }
+              - { label: "Describe the picture", name: alt, widget: text, pattern: *notBlank, hint: "Write out everything the banner says: the title, date, time and place. People who cannot see it will hear this." }
+
+  # ------------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: "One screen for each page of the website."
+    files:
+      - name: about
+        label: "About page"
+        file: src/lib/data/profile.json
+        preview_path: "/about"
+        format: json
+        fields:
+          - label: "Top of the page"
+            name: aboutPage
+            widget: object
+            fields:
+              - { label: "Small label", name: eyebrow, widget: string, pattern: *notBlank }
+              - { label: Heading, name: headline, widget: string, pattern: *notBlank }
+              - { label: Introduction, name: lede, widget: text, pattern: *notBlank }
+              - label: "Quick facts"
+                name: facts
+                widget: list
+                label_singular: "fact"
+                summary: "{{fields.label}}: {{fields.value}}"
+                fields:
+                  - { label: Label, name: label, widget: string, pattern: *notBlank }
+                  - { label: Detail, name: value, widget: string, pattern: *notBlank }
+          - label: "Life story (sections of text)"
+            name: biography
+            widget: list
+            label_singular: "section of text"
+            summary: "{{fields.heading}}"
+            hint: "Leave empty to hide the section."
+            fields:
+              - { label: Heading, name: heading, widget: string, pattern: *notBlank }
+              - label: Paragraphs
+                name: body
+                widget: list
+                label_singular: "paragraph"
+                field: { label: Paragraph, name: paragraph, widget: text, pattern: *notBlank }
+          - label: "Schools and roles"
+            name: organizations
+            widget: list
+            label_singular: "school or role"
+            summary: "{{fields.name}}"
+            hint: "Also shown on the homepage and in the footer."
+            fields:
+              - { label: "School name", name: name, widget: string, pattern: *notBlank }
+              - { label: "Short name", name: shortName, widget: string, required: false, hint: "e.g. WIS" }
+              - { label: "His role there", name: role, widget: string, pattern: *notBlank }
+              - { label: Place, name: location, widget: string, required: false }
+              - { label: Summary, name: summary, widget: text, required: false }
+              - { label: "School website", name: href, widget: string, required: false, pattern: ["^https?://[^\\s/]+\\.[^\\s/]+", "Paste the full web address, starting with https://"] }
+          - label: Education
+            name: education
+            widget: list
+            label_singular: "qualification"
+            summary: "{{fields.qualification}} - {{fields.institution}}"
+            fields:
+              - { label: University, name: institution, widget: string, pattern: *notBlank }
+              - { label: Qualification, name: qualification, widget: string, required: false }
+              - { label: "Subject", name: field, widget: string, required: false }
+              - { label: Years, name: period, widget: string, required: false }
+              - { label: Note, name: note, widget: string, required: false }
+          - label: "Other certificates"
+            name: professionalDevelopment
+            widget: list
+            label_singular: "certificate"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Certificate, name: title, widget: string, pattern: *notBlank }
+              - { label: "Given by", name: issuer, widget: string, pattern: *notBlank }
+          - label: "Job-title line"
+            name: roleLine
+            widget: list
+            label_singular: "title"
+            hint: "Short titles, shown together as one line."
+            field: { label: Title, name: title, widget: string, pattern: *notBlank }
+          - label: "Areas of expertise"
+            name: expertise
+            widget: list
+            label_singular: "area"
+            field: { label: Area, name: area, widget: string, pattern: *notBlank }
+          - label: "Section headings and labels"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The small label, heading and line above each part of the page. The page's main title is in “Top of the page”."
+            fields:
+              - { label: "Profile section: marker", name: profileMarker, widget: string, pattern: *notBlank, hint: "The small label by the number of the first section (the photo and quick facts)." }
+              - label: "Schools section"
+                name: institutions
+                widget: object
+                fields: *sectionFields
+              - label: "Education section"
+                name: study
+                widget: object
+                fields: *sectionFields
+              - { label: "Heading above the other certificates", name: certificatesHeading, widget: string, pattern: *notBlank }
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared."
+            fields:
+              - { label: Title, name: title, widget: string, pattern: *notBlank, hint: "Shown in Google and on the browser tab exactly as you type it. The site name is NOT added after it, so include it if you want it. About 60 characters fits." }
+              - &seoDescriptionField { label: Description, name: description, widget: text, pattern: *notBlank, hint: "The grey text under the title in Google. About 155 characters; Google cuts off anything longer." }
+
+      - name: leadership
+        label: "Leadership page"
+        file: src/lib/data/leadership.json
+        preview_path: "/leadership"
+        format: json
+        fields:
+          - label: "Top of the page"
+            name: intro
+            widget: object
+            fields: &intro
+              - { label: "Small label", name: eyebrow, widget: string, pattern: *notBlank }
+              - &introHeadline { label: Heading, name: headline, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - &introLede { label: Introduction, name: lede, widget: text, pattern: *notBlank }
+          - label: "Approach passage"
+            name: philosophy
+            widget: object
+            fields:
+              - *markerEyebrow
+              - { label: Heading, name: headline, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - label: Paragraphs
+                name: body
+                widget: list
+                label_singular: "paragraph"
+                field: { label: Paragraph, name: paragraph, widget: text, pattern: *notBlank }
+          - label: Roles
+            name: roles
+            widget: list
+            label_singular: "role"
+            summary: "{{fields.title}} - {{fields.organization}}"
+            fields:
+              - { label: "Short name for the web address", name: slug, widget: string, pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Lowercase letters, numbers and hyphens only"], hint: "Leave this alone on existing roles." }
+              - { label: School, name: organization, widget: string, pattern: *notBlank }
+              - { label: "His title", name: title, widget: string, pattern: *notBlank }
+              - { label: Years, name: period, widget: string, required: false, hint: "Only if known, e.g. 2015 to now." }
+              - { label: Place, name: location, widget: string, required: false }
+              - { label: Summary, name: summary, widget: text, required: false }
+              - label: Highlights
+                name: highlights
+                widget: list
+                label_singular: "highlight"
+                required: false
+                field: { label: Highlight, name: highlight, widget: string, pattern: *notBlank }
+              - { label: "School website", name: href, widget: string, required: false, pattern: ["^https?://[^\\s/]+\\.[^\\s/]+", "Paste the full web address, starting with https://"] }
+              - { label: "He holds this role now", name: current, widget: boolean, default: true }
+          - label: "Projects and initiatives"
+            name: initiatives
+            widget: list
+            label_singular: "project"
+            summary: "{{fields.title}}"
+            hint: "Leave empty to hide the section."
+            fields:
+              - { label: "Short name for the web address", name: slug, widget: string, pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Lowercase letters, numbers and hyphens only"] }
+              - { label: Title, name: title, widget: string, pattern: *notBlank }
+              - { label: Category, name: category, widget: string, pattern: *notBlank }
+              - { label: Summary, name: summary, widget: text, pattern: *notBlank }
+              - label: Results
+                name: outcomes
+                widget: list
+                label_singular: "result"
+                field: { label: Result, name: outcome, widget: string, pattern: *notBlank }
+              - label: Picture
+                name: image
+                widget: object
+                required: false
+                fields:
+                  - { label: Picture, name: src, widget: image, pattern: *pictureFile, choose_url: false, required: false, hint: "Upload a JPG, PNG or WebP file." }
+                  - { label: "Describe the picture", name: alt, widget: text, required: false }
+          - label: "Section headings and labels"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The small label, heading and line above each part of the page. The Approach passage's label is in its own group above."
+            fields:
+              - label: "Roles section"
+                name: roles
+                widget: object
+                fields: *sectionFields
+              - label: "Projects section"
+                name: initiatives
+                widget: object
+                fields: &sectionNoIntro
+                  - *markerField
+                  - *headingField
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared."
+            fields: &seoFields
+              - &seoTitleField { label: Title, name: title, widget: string, pattern: *notBlank, hint: "Shown in Google and on the browser tab. “- Abdullah Jaman” is added after it for you, so do not type it. About 60 characters fits, counting that ending." }
+              - *seoDescriptionField
+
+      - name: achievements
+        label: "Achievements page"
+        file: src/lib/data/achievements.json
+        preview_path: "/achievements"
+        format: json
+        fields:
+          - label: "Top of the page"
+            name: intro
+            widget: object
+            hint: "The small label, heading and introduction are also used for the figures strip on the homepage."
+            fields: *intro
+          - label: "Key figures"
+            name: statistics
+            widget: list
+            label_singular: "key figure"
+            summary: "{{fields.value}} {{fields.label}}"
+            hint: "Also shown as the strip near the top of the homepage."
+            fields:
+              - { label: Figure, name: value, widget: string, pattern: *notBlank, hint: "e.g. 20+" }
+              - { label: Label, name: label, widget: string, pattern: *notBlank }
+              - { label: "Small note", name: detail, widget: string, required: false }
+              - { label: "Also the years badge on the homepage photo", name: yearsBadge, widget: boolean, default: false, required: false, hint: "Shown there as the figure and the word Years, e.g. 20+ Years. Switch it on for one figure only; with none on, the photo has no years badge." }
+          - label: Awards
+            name: awards
+            widget: list
+            label_singular: "award"
+            summary: "{{fields.year}} - {{fields.title}}"
+            hint: "Leave empty to hide the section."
+            fields:
+              - { label: Award, name: title, widget: string, pattern: *notBlank }
+              - { label: "Given by", name: issuer, widget: string, pattern: *notBlank }
+              - { label: Year, name: year, widget: string, pattern: *notBlank }
+              - { label: Description, name: description, widget: text, required: false }
+          - label: "Milestones"
+            name: milestones
+            widget: list
+            label_singular: "milestone"
+            summary: "{{fields.year}} - {{fields.title}}"
+            hint: "Leave empty to hide the section."
+            fields:
+              - { label: Year, name: year, widget: string, pattern: *notBlank }
+              - { label: Title, name: title, widget: string, pattern: *notBlank }
+              - { label: Description, name: description, widget: text, pattern: *notBlank }
+          - label: "Section headings and labels"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The small label, heading and line above each part of the page."
+            fields:
+              - label: "Schools section"
+                name: institutions
+                widget: object
+                fields: *sectionFields
+              - label: "Awards section"
+                name: awards
+                widget: object
+                fields: *sectionNoIntro
+              - label: "Milestones section"
+                name: milestones
+                widget: object
+                fields: *sectionNoIntro
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared."
+            fields: *seoFields
+
+      - name: books
+        label: "Books page"
+        file: src/lib/data/books.json
+        preview_path: "/books"
+        format: json
+        fields:
+          - label: "Top of the page"
+            name: intro
+            widget: object
+            fields: *intro
+          - label: "About his writing"
+            name: authorNote
+            widget: object
+            fields:
+              - *markerEyebrow
+              - { label: Heading, name: headline, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - label: Paragraphs
+                name: body
+                widget: list
+                label_singular: "paragraph"
+                field: { label: Paragraph, name: paragraph, widget: text, pattern: *notBlank }
+          - label: Books
+            name: books
+            widget: list
+            label_singular: "book"
+            summary: "{{fields.titleEn}}"
+            hint: "Each book gets its own page automatically. The books are shown in this order on the homepage; on the Books page, books with the same series name are shown together."
+            fields:
+              - { label: "Web address ending", name: slug, widget: string, pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Lowercase letters, numbers and hyphens only"], hint: "Becomes the book's page address: /books/this-part. Leave it alone on existing books, because changing it breaks old links. It must be different from every other book's." }
+              - { label: "Title (English)", name: titleEn, widget: string, pattern: *notBlank }
+              - { label: "Title (Bangla)", name: titleBn, widget: string, required: false, hint: "Leave empty for a book that has only an English title." }
+              - { label: "Language of the book", name: language, widget: select, options: [{ label: Bangla, value: bn }, { label: English, value: en }], default: bn, hint: "Used for the title's language and for search engines." }
+              - { label: "Series", name: series, widget: string, required: false, hint: "Books with exactly the same series name are shown together on the Books page, e.g. Islamic Studies Text Books. Leave empty for a book on its own." }
+              - { label: "Place in the series", name: volume, widget: string, required: false, hint: "e.g. Grade 3 or Volume 2. Shown as the book's name on its card inside the series." }
+              - { label: "Publisher (English)", name: publisherEn, widget: string, pattern: *notBlank }
+              - { label: "Publisher (Bangla)", name: publisherBn, widget: string, required: false }
+              - { label: "Subject (English)", name: subjectEn, widget: string, pattern: *notBlank }
+              - { label: "Subject (Bangla)", name: subjectBn, widget: string, required: false }
+              - { label: "Number of pages", name: pages, widget: number, value_type: int, min: 1 }
+              - { label: Binding, name: format, widget: string, required: false, hint: "e.g. Hardcover. Leave empty if you are not sure." }
+              - { label: Edition, name: edition, widget: string, pattern: *notBlank, hint: "e.g. 1st Edition, July 2025." }
+              - { label: "Year published", name: year, widget: number, value_type: int }
+              - { label: "Printed price", name: listPrice, widget: number, value_type: int, min: 0, hint: "The price printed on the book, not a discounted price." }
+              - { label: Currency, name: currency, widget: string, pattern: *notBlank, default: BDT }
+              - { label: "Cover picture", name: coverImage, widget: image, pattern: *pictureFile, choose_url: false, hint: "Upload a JPG, PNG or WebP file. Covers are shown 3 wide by 4 tall." }
+              - { label: "Sold at", name: retailer, widget: string, required: false, hint: "The shop's name. Leave empty if there is no buy button." }
+              - { label: "Link to buy", name: purchaseUrl, widget: string, required: false, pattern: ["^https?://[^\\s/]+\\.[^\\s/]+", "Paste the full web address, starting with https://"] }
+              - { label: Description, name: description, widget: text, pattern: *notBlank, hint: "A few sentences about what the book covers and who it is for." }
+              - label: "Sample pages"
+                name: preview
+                widget: list
+                label_singular: "page"
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "Four pages from the book, in reading order, so visitors can look inside. They open like a printed book, two pages side by side, so add pages that face each other (for example printed pages 4 and 5, then 6 and 7). Upload each page as a picture (JPG, PNG or WebP). Never the whole book."
+                fields:
+                  - { label: Picture, name: src, widget: image, pattern: *pictureFile, choose_url: false, hint: "Upload a JPG, PNG or WebP file." }
+                  - { label: "Describe the page", name: alt, widget: string, required: false, hint: "Shown under the page and read out to people who can't see it, e.g. Grade 3, page 6: contents." }
+              - label: "What is inside"
+                name: contents
+                widget: list
+                label_singular: "part"
+                required: false
+                summary: "{{fields.title}}"
+                hint: "The book's parts and their chapter titles. Leave empty to hide this section on the book's page."
+                fields:
+                  - { label: "Part title", name: title, widget: string, pattern: *notBlank, hint: "e.g. Part 1: Tarbiyah." }
+                  - label: Chapters
+                    name: chapters
+                    widget: list
+                    label_singular: "chapter"
+                    required: false
+                    field: { label: Chapter, name: chapter, widget: string, pattern: *notBlank }
+          - label: "About each series"
+            name: seriesIntros
+            widget: list
+            label_singular: "series"
+            required: false
+            summary: "{{fields.name}}"
+            hint: "A few words shown above a series' books on the Books page. The name must be exactly the same as the series name on its books."
+            fields:
+              - { label: "Series name", name: name, widget: string, pattern: *notBlank }
+              - { label: Text, name: text, widget: text, pattern: *notBlank }
+          - label: "Section headings and labels"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The small label and heading above each part of the books pages. The “About his writing” label is in its own group above."
+            fields:
+              - label: "Titles section (this page)"
+                name: titles
+                widget: object
+                fields: *sectionNoIntro
+              - label: "“About the book” section (on each book's own page)"
+                name: bookAbout
+                widget: object
+                fields: *sectionNoIntro
+              - label: "“Look inside” section (on each book's own page)"
+                name: bookPreview
+                widget: object
+                fields: *sectionNoIntro
+              - label: "“What is inside” section (on each book's own page)"
+                name: bookContents
+                widget: object
+                fields: *sectionNoIntro
+              - label: "“More titles” section (on each book's own page)"
+                name: bookMore
+                widget: object
+                fields: *sectionNoIntro
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared. Each book's own page uses its own title and description automatically."
+            fields: *seoFields
+
+      - name: media
+        label: "Media page"
+        file: src/lib/data/media.json
+        preview_path: "/media"
+        format: json
+        description: "The Media page is made of five groups: Past events, Promo Videos, Press and Media, Talkshow and Review. Edit them here, once: the homepage shows the first few of each and links to the rest."
+        fields:
+          - label: "Top of the page"
+            name: intro
+            widget: object
+            fields: *intro
+          - label: "Past events"
+            name: pastEvents
+            widget: object
+            collapsed: true
+            hint: "Events that have happened, newest first. The homepage shows them all in a slider, with a View all button that opens this group."
+            fields:
+              - *markerField
+              - *headingField
+              - label: Events
+                name: events
+                widget: list
+                label_singular: "event"
+                summary: "{{fields.date}} - {{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string, pattern: *notBlank }
+                  - { label: Date, name: date, widget: string, pattern: *notBlank, hint: "As you would say it, e.g. 3 December 2026." }
+                  - { label: Place, name: venue, widget: string, required: false }
+                  - label: "Event banner"
+                    name: image
+                    widget: object
+                    fields:
+                      - { label: Picture, name: src, widget: image, pattern: *pictureFile, choose_url: false, hint: "Upload a JPG, PNG or WebP file." }
+                      - { label: "Describe the picture", name: alt, widget: text, pattern: *notBlank, hint: "Write out everything the banner says: the title, date, time and place." }
+          - label: "Promo Videos"
+            name: promo
+            widget: object
+            collapsed: true
+            hint: "The homepage shows them all in a slider, with a View all button that opens this group."
+            fields: &videoGroup
+              - *markerField
+              - *headingField
+              - &layoutField
+                label: Layout
+                name: layout
+                widget: select
+                options:
+                  - { label: "Cards, three across", value: grid }
+                  - { label: "One large video", value: feature }
+              - &videosField
+                label: Videos
+                name: videos
+                widget: list
+                label_singular: "video"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string, pattern: *notBlank }
+                  - { label: "Who made or showed it", name: outlet, widget: string, pattern: *notBlank, hint: "e.g. Rtv News. Use YouTube for his own channel." }
+                  - { label: "Link", name: href, widget: string, pattern: ["^https?://([^\\s/]+\\.)?(youtube\\.com|youtu\\.be|facebook\\.com|fb\\.watch|fb\\.com)/", "Paste a YouTube or Facebook video's full web address, starting with https://"], hint: "Paste the video's full web address from YouTube or Facebook (Share, then Copy link). The site works out which player to use from the link." }
+                  - label: "The title is written in Bangla"
+                    name: lang
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Bangla, value: bn }
+          - label: "Press and Media"
+            name: press
+            widget: object
+            collapsed: true
+            hint: "The videos. The newspaper and magazine items shown after them come from the Articles page (Pages → Articles page), where they are edited once. The homepage shows them all in a slider, with a View all button that opens this group."
+            fields:
+              - *markerField
+              - *headingField
+              - *layoutField
+              - *videosField
+          - label: "Talkshow"
+            name: talkshow
+            widget: object
+            collapsed: true
+            hint: "The homepage shows them all in a slider, with a View all button that opens this group."
+            fields: *videoGroup
+          - label: "Review"
+            name: review
+            widget: object
+            collapsed: true
+            hint: "Video reviews, shown two across like the Past events cards. On the homepage this is the fourth section, a slider two at a time, with a View all button that opens this group. Add the next review at the end of the list."
+            fields:
+              - *markerField
+              - *headingField
+              - label: "Message beside a single review"
+                name: placeholder
+                widget: string
+                required: false
+                hint: "While there is only one review, this is shown in the empty place next to it, so the section does not look finished. It disappears by itself when a second review is added. Clear it to leave that place blank."
+              - *videosField
+          - label: "Articles and publications"
+            name: publications
+            widget: list
+            label_singular: "article or publication"
+            summary: "{{fields.title}}"
+            hint: "Leave empty to hide the section."
+            fields: &mediaItem
+              - { label: Title, name: title, widget: string, pattern: *notBlank }
+              - { label: "Newspaper or channel", name: outlet, widget: string, pattern: *notBlank }
+              - label: Kind
+                name: type
+                widget: select
+                options: [Interview, Feature, Opinion, Talk, Publication]
+              - { label: Date, name: date, widget: string, required: false }
+              - { label: Summary, name: summary, widget: text, required: false }
+              - { label: "Link", name: href, widget: string, required: false, pattern: ["^https?://[^\\s/]+\\.[^\\s/]+", "Paste the full web address, starting with https://"] }
+          - label: "Section headings and labels"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The small label and heading of the publications section. The five groups above carry their own label and heading."
+            fields:
+              - label: "Publications section"
+                name: publications
+                widget: object
+                fields: *sectionNoIntro
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared."
+            fields: *seoFields
+
+      - name: articles
+        label: "Articles page"
+        file: src/lib/data/articles.json
+        preview_path: "/articles"
+        format: json
+        description: "The newspaper and magazine items. Add them here, once: they are listed on the Articles page, previewed in the homepage's Articles slider, and shown after the videos in Press and Media on the Media page."
+        fields:
+          - label: "Top of the page"
+            name: intro
+            widget: object
+            fields: *intro
+          - label: "Newspaper and magazine items"
+            name: items
+            widget: list
+            label_singular: "article"
+            summary: "{{fields.outlet}} - {{fields.title}}"
+            hint: "Newest first. The first one is shown large. While this list is empty the page shows the “coming soon” box and stays out of Google."
+            fields: *mediaItem
+          - label: "The “coming soon” box"
+            name: comingSoon
+            widget: object
+            collapsed: true
+            hint: "Shown in the middle of the page only while the list of articles above is empty."
+            fields:
+              - { label: "Small badge", name: badge, widget: string, pattern: *notBlank }
+              - { label: Heading, name: heading, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - { label: Message, name: message, widget: text, pattern: *notBlank }
+              - { label: "First button text", name: booksButton, widget: string, pattern: *notBlank, hint: "Goes to the Books page." }
+              - { label: "Second button text", name: contactButton, widget: string, pattern: *notBlank, hint: "Goes to the Contact page." }
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared. The page stays out of Google while it has no articles."
+            fields: *seoFields
+
+      - name: contact
+        label: "Contact page"
+        file: src/lib/data/contact.json
+        preview_path: "/contact"
+        format: json
+        fields:
+          - label: "Top of the page"
+            name: intro
+            widget: object
+            fields: *intro
+          - label: "Invitation (the slim band at the end of the homepage)"
+            name: cta
+            widget: object
+            fields:
+              - *introHeadline
+              - *introLede
+              - { label: "Button text", name: buttonLabel, widget: string, pattern: *notBlank, hint: "Goes to this Contact page." }
+          - label: "Reasons to get in touch"
+            name: channels
+            widget: list
+            label_singular: "reason"
+            summary: "{{fields.label}}"
+            hint: "These are also the choices in the contact form's topic menu."
+            fields:
+              - { label: Reason, name: label, widget: string, pattern: *notBlank }
+              - { label: Description, name: description, widget: text, pattern: *notBlank }
+          - label: "Section headings and labels"
+            name: sections
+            widget: object
+            collapsed: true
+            hint: "The words around the message form and the list of reasons."
+            fields:
+              - *markerField
+              - label: "Message form"
+                name: form
+                widget: object
+                fields:
+                  - *headingField
+                  - { label: "Line under the heading", name: intro, widget: text, pattern: *notBlank }
+              - { label: "Heading beside the form", name: channelsHeading, widget: string, pattern: *notBlank, hint: "Put *asterisks* around one word to stress it: it turns italic, and in a page title it also turns red." }
+              - { label: "Heading above the social links", name: elsewhereHeading, widget: string, pattern: *notBlank }
+          - label: "How this page appears on Google"
+            name: seo
+            widget: object
+            collapsed: true
+            hint: "What people see in search results and when the link is shared."
+            fields: *seoFields
+
+      - name: contact_details
+        label: "Contact details and social links"
+        file: src/lib/data/contactDetails.json
+        preview_path: "/contact"
+        format: json
+        description: "His email address and his social profiles. They appear in the footer, on the Contact page and in the information search engines read. Anything left empty simply does not show."
+        fields:
+          - { label: "Email address", name: email, widget: string, pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', "Write the full address, such as name@example.com"], required: false, hint: "Shown in the footer and the invitation band, as a link that opens the visitor's email. Leave empty to show no email address anywhere. Example: name@example.com" }
+          - label: "Social profiles"
+            name: socialLinks
+            widget: list
+            label_singular: "profile"
+            summary: "{{fields.label}} - {{fields.handle}}"
+            hint: "Shown as round icons in the footer and as a list on the Contact page, in this order. Empty the list to hide them."
+            fields:
+              - label: Network
+                name: network
+                widget: select
+                hint: "Decides the icon. Only these four have icons."
+                options:
+                  - { label: Facebook, value: facebook }
+                  - { label: LinkedIn, value: linkedin }
+                  - { label: "X (Twitter)", value: x }
+                  - { label: YouTube, value: youtube }
+              - { label: Name, name: label, widget: string, pattern: *notBlank, hint: "Read out to people using a screen reader, e.g. LinkedIn." }
+              - { label: "Profile name", name: handle, widget: string, pattern: *notBlank, hint: "Shown on the Contact page, e.g. @abdullahjaman85." }
+              - { label: "Link", name: href, widget: string, pattern: ["^https?://[^\\s/]+\\.[^\\s/]+", "Paste the full web address, starting with https://"], hint: "The address of the profile page." }
+
+  # ------------------------------------------------------------------ Photos
+  - name: photos
+    label: Photos
+    label_singular: Photo
+    description: "The photographs used across the site."
+    files:
+      - name: site_photos
+        label: "Site photos"
+        file: src/lib/data/photos.json
+        preview_path: "/"
+        format: json
+        description: "Each photo has a fixed place on the site. Pick a replacement that suits the same space. To change a photo, upload the new one in its row. Two photos also have a Caption, the line shown under them on the page: change it when you change the picture."
+        fields:
+          - label: "Main photo (homepage top, About page)"
+            name: portrait
+            widget: object
+            fields: &photo
+              - &photoPicture { label: Picture, name: src, widget: image, pattern: *pictureFile, choose_url: false, hint: "Upload a JPG, PNG or WebP file." }
+              - &photoAlt { label: "Describe the picture", name: alt, widget: string, required: false, hint: "Say what is in the photo, e.g. Abdullah Jaman speaking into a microphone. Do not name people you are not sure of." }
+              - &photoPosition { label: "Advanced: centre of the crop", name: position, widget: string, required: false, pattern: ["^(100|[1-9]?\\d)% (100|[1-9]?\\d)%$", "Write it like 50% 25%, each from 0% to 100%"], hint: "Leave as it is unless the photo is cut off badly. Two numbers: across, then down. 50% 50% is the middle, 50% 0% the top." }
+          - { label: "Homepage hero photo", name: heroPhoto, widget: object, fields: *photo }
+          - label: "About page photo"
+            name: aboutFeature
+            widget: object
+            fields: &captionedPhoto
+              - *photoPicture
+              - *photoAlt
+              - *photoPosition
+              - { label: Caption, name: caption, widget: string, required: false, hint: "The line shown under the photo on the page. Change it when you change the picture. Leave empty for no caption." }
+          - { label: "Books section photo", name: booksFeature, widget: object, fields: *photo }
+          - { label: "Leadership page: main photo", name: leadershipFeature, widget: object, fields: *photo }
+          - { label: "Leadership page: second photo", name: leadershipSecondary, widget: object, fields: *captionedPhoto }
+          - { label: "Homepage leadership section photo", name: leadershipTeaser, widget: object, fields: *photo }
+          - { label: "Media page: header photo", name: mediaFeature, widget: object, fields: *photo }
